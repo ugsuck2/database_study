@@ -99,6 +99,11 @@ select distinct(job) from emp;
 select distinct job, deptno from emp; -- 두 제목을 묶어서 거르므로 job이름이 같더라도 deptno값이 다르기때문에 출력
 
 
+select name || 'ID :' || ID || 'weight : '|| weight  "ID AND WEIGHT" from student;
+
+select ename|| '(' || job || ')' || ' , ' || ename || '`' || job || '`' "NAME AND JOB" from emp;
+
+select ename || '`s sal is $' || sal  "Name and Sal" from emp;
 
 
 
