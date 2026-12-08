@@ -1,28 +1,106 @@
-select 
-	ename,
-	To_char(hiredate,'yyyy년 mm월 dd일') 입사일자
-from emp;
-
-select 
-	ename,
-	to_char(sal*12,'fm999,999,999') 연봉
-from emp
-where deptno = 10;
 
 select
-	'20261225'::date - current_date 남은일수
-
-select 
-	to_number('1,234,567','9,999,999') + 1000 합계
-
-
-select 
-	ename, hiredate,
-	case
-		when extract('month' from hiredate
-		) in ('10','11','12') then '4분기'
-	end 입사분기
+	 ename,
+	 comm,
+	 case 
+ 	 	when comm is null then sal*12
+		else sal*12 + comm
+	 end 연봉
 from emp
-where extract('month' from hiredate
-) in ('10','11','12')
+where deptno = 30;
+
+select
+	ename,
+	comm,
+	(sal*12)+coalesce(comm,0) 연봉
+from emp
+where deptno = 30;
+
+
+select
+	name,
+	coalesce(hpage,email,'정보없음') 연락처
+from professor
+where deptno = 102;
+
+select
+	ename,
+	deptno,
+	case deptno
+		when 10 then '회계'
+		when 20 then '연구'
+		when 30 then '영업'	
+	end 부서
+from emp;
+
+
+select
+	name,
+	height,
+	case 
+		when height >= 180 then '큰키'
+		when height >= 170 then '보통'
+		else '작은키'
+	end 구분
+from student;
+
+
+select
+	name,
+	deptno2,
+	case 
+		when deptno2 is null then '없음'
+		else '있음'
+	end 부전공유무
+from student;
 		
+
+select 
+	ename,
+	sal,
+	case 
+		when sal >= 3000 then 'A'
+		when sal >= 2000 then 'B'
+		when sal >= 1000 then 'C'
+		else 'D'
+	end 등급
+from emp;
+		
+
+select
+	deptno,
+	name,
+	position,
+	case position
+		when 'a full professor' then '정교수'
+		when 'assistant professor' then '조교수'
+		when 'instructor' then '강사'
+		else '기타'
+	end 직급한글
+from professor
+where deptno = 101
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
