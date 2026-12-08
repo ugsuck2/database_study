@@ -95,6 +95,7 @@ select
 	current_date,
 	current_date +interval '1 month',
 	date_trunc('month' (current_date + interval '1 month')),
-	date_trunc('month', (current_date + interval '1 month'))
+	(date_trunc('month', (CURRENT_DATE + interval '1 month') ))::date - 1 "이번달마지막날"
+;
 ;
 
