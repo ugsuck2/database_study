@@ -13,4 +13,16 @@ select
 	'20261225'::date - current_date 남은일수
 
 select 
-	'1,234,567'::numeric  + 1000  합계
+	to_number('1,234,567','9,999,999') + 1000 합계
+
+
+select 
+	ename, hiredate,
+	case
+		when extract('month' from hiredate
+		) in ('10','11','12') then '4분기'
+	end 입사분기
+from emp
+where extract('month' from hiredate
+) in ('10','11','12')
+		
