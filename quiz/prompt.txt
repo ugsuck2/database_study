@@ -1,0 +1,48 @@
+1. 만약에 emp테이블에는 없는 부서이름이란 컬럼을 조회하는데 from emp를 썼다면 어떻게 합쳐야 좋을까?
+
+2. join은 where 앞에써 뒤에써?
+
+3. select 
+    e.ename 사원명,
+    e.sal 급여,
+    d.dname 부서이름
+from emp e
+join dept d on e.deptno = d.deptno
+where sal>2000;
+이렇게?
+
+4. join을 쓸때 범위도 지정할수 있어?
+
+
+5. DROP TABLE IF EXISTS salgrade;
+
+CREATE TABLE salgrade (
+grade numeric PRIMARY KEY, -- 급여 등급
+losal numeric, -- 등급 최저 급여
+hisal numeric -- 등급 최고 급여
+);
+
+INSERT INTO salgrade VALUES
+(1, 700, 1200),
+(2, 1201, 1400),
+(3, 1401, 2000),
+(4, 2001, 3000),
+(5, 3001, 9999);
+
+SELECT * FROM salgrade;
+이 코드로 salgrade라는 테이블을 생성하고 emp와 같이 써서 급여등급을 조회한다면 join을 또 쓰는게 맞을까?
+
+6. 부서별로 평균 급여를 계산한다면 일단 emp에서 deptno가 같은 값들을 더하고 평균계산하는거 같은데 이정보를 저장하고 써야하나?
+
+
+7.그룹by는 where 절 앞인가?
+
+8. select 
+    e.ename 사원명,
+    d.dname 부서이름,
+    e.sal 급여,
+    round(avg(e.sal),2) 평균급여
+join dept d on e.deptno = d.deptno
+where e.sal > round(avg(e.sal),2)
+group by d.dname
+이거 왜 오류나지?
