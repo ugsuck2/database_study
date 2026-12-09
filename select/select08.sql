@@ -119,7 +119,7 @@ select
 	dense_rank() over(order by height desc),
 	height,
 	grade,
-	rank() over(order by grade order by height desc)
+	rank() over(partition by grade order by height desc)
 from student
 order by grade;
 
