@@ -4,7 +4,7 @@ select
 	to_char(birthday,'yy/mm/dd') 생년월일,
 	hobby 취미, 
 	pay*1.5 성과급,
-	emp_type 직원분류,
+	split_part(emp_type,' ',1)||'  family' 직원분류,
 	tel,
 	case
 		when pay >=35000001 and pay <= 45000000 then '하'
@@ -42,6 +42,25 @@ select
 from panmae
 group by rollup(p_date, p_code)
 order by p_date, p_code;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
