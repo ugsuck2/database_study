@@ -51,3 +51,15 @@ and d.area = 'Pohang Main Office';
 select * from dept2;
 select * from emp2;
 
+
+
+select 
+	e.empno,
+	e.name,
+	e.deptno
+from emp2 e
+where e.deptno in (
+					select dcode
+					from dept2
+					where area = 'Pohang Main Office'
+);
