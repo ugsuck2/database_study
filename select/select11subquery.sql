@@ -223,9 +223,117 @@ where pay < (
 				where B.emp_type = A.emp_type
 );
 
+-----------------------------------------------------------
+
+--select
+
+사원이름 부서번호 부서이름
+
+select * from emp2;
+select * from dept;
+
+--join
+select e.name, e.deptno, d.dname
+from emp2 e, dept2 d
+where e.deptno = d.dcode
+
+
+
+select e.name, e.deptno, (select dname
+							from dept2
+							where dcode = e.deptno)
+from emp2 e;
+
+
+select * from panmae;
+select * from product;
+
+-- 날짜, 상품코드, 상품명
+
+--join
+
+select 
+	p.p_date 날짜,
+	p.p_code 상품코드,
+	pr.p_name 상품명
+from panmae p, product pr
+where p.p_code = pr.p_code
+
+--subquery
+
+select 
+	p.p_date 날짜,
+	p.p_code 상품코드,
+	(select p_name
+	from product
+	where p_code = p.p_code)
+from panmae p;
 
 
 
 
+---------------------------------------------------
+-- from  인라인 뷰
 
+
+select * from emp
+
+select *
+from( select empno, ename, job -- from 절에 속해있는 select 결과를 테이블(뷰)로 간주
+		from emp)
+;
+
+
+
+select --empno, ename, job
+		enum,emp_name,job
+from( select empno enum, ename emp_name, job  
+		from emp)
+		-- 컬럼 별칭 설정시, 외부 조회시 별칭을 컬럼명으로 인식
+;
+
+
+
+select *
+from (	select e.name, e.deptno, d.dname
+		from emp2 e, dept2 d
+		where e.deptno = d.dcode
+)
+
+-- emp2기준 자신과 같은고용형태의 평균급여보다 적게 받는 직원목록 조회
+
+select emp_type, trunc(avg(pay)) avg_pay
+from emp2
+group by emp_type
+
+
+select *
+from emp2 A, (
+				select emp_type, trunc(avg(pay)) avg_pay
+				from emp2
+				group by emp_type
+				) B
+where A.emp_type = B.emp_type
+and A.pay < B.avg_pay
+;
+
+
+-- emp2 내 pay 내 emp_type 평균급여
+
+
+select  A.name, A.pay, B.avg_pay
+from emp2 A, (
+				select emp_type, trunc(avg(pay)) avg_pay
+				from emp2
+				group by emp_type
+				) B
+where A.emp_type = B.emp_type
+and A.pay < B.avg_pay
+;
+
+
+select name, pay, emp_type, (select avg(pay)
+								from emp2
+								where emp_type = A.emp_type)
+from emp2 A;
 
